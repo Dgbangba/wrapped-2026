@@ -1,0 +1,21 @@
+{
+  "name": "wrapped-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wrapped 2026 — your year in work, generated with Netlify AI Gateway and stored in Netlify Database",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/story.test.mjs && node test/functions.test.mjs",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/database": "latest",
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.23.1"
+  }
+}

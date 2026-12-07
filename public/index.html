@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wrapped 2026 — Your Year in Work</title>
+<meta name="description" content="Turn your 2026 work year into a tap-through story: your numbers, your biggest win, your plot twist, and your 2027 prediction." />
+<meta name="theme-color" content="#0b0b14" />
+<style>
+  :root {
+    --bg: #0b0b14; --panel: #151524; --panel2: #1c1c30; --ink: #f4f2ff; --muted: #a49fc4;
+    --accent: #7c5cff; --accent2: #ff5c8a; --accent3: #2ee6a8; --gold: #ffc857;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(124,92,255,.28), transparent 60%),
+      radial-gradient(800px 500px at 90% 0%, rgba(255,92,138,.20), transparent 55%),
+      radial-gradient(700px 600px at 50% 110%, rgba(46,230,168,.14), transparent 60%),
+      var(--bg);
+    color: var(--ink); -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 70px; }
+  header { text-align: center; padding: 26px 0 8px; }
+  .logo { font-size: clamp(30px, 6vw, 46px); font-weight: 900; letter-spacing: -.02em; }
+  .logo .y { background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { color: var(--muted); margin-top: 8px; font-size: 16px; }
+  .panel { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 22px; margin-top: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  h2 { font-size: 20px; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 6px; }
+  input[type=text], input[type=number], textarea, select {
+    width: 100%; background: #0e0e1c; border: 1px solid rgba(255,255,255,.12); color: var(--ink);
+    border-radius: 12px; padding: 12px 14px; font-size: 16px; font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 64px; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .vibes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .vibe { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: var(--ink); cursor: pointer; font-size: 15px; }
+  .vibe.sel { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-color: transparent; font-weight: 700; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 14px; color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .check input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin-top: 1px; }
+  .cta {
+    display: block; width: 100%; margin-top: 22px; padding: 16px; border: 0; border-radius: 14px; cursor: pointer;
+    font-size: 18px; font-weight: 800; color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    box-shadow: 0 10px 26px rgba(124,92,255,.35);
+  }
+  .cta:disabled { opacity: .55; cursor: wait; }
+  .err { background: rgba(255,92,138,.14); border: 1px solid rgba(255,92,138,.5); color: #ffd3df; padding: 12px 14px; border-radius: 12px; margin-top: 16px; font-size: 15px; display: none; }
+  .err.show { display: block; }
+  /* story player */
+  #player { display: none; }
+  .stage { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/5; max-height: 640px; width: 100%; background: #12121f; border: 1px solid rgba(255,255,255,.1); cursor: pointer; user-select: none; }
+  .bars { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 5px; z-index: 5; }
+  .bar { flex: 1; height: 4px; border-radius: 99px; background: rgba(255,255,255,.25); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0%; background: #fff; border-radius: 99px; }
+  .bar.done i { width: 100%; }
+  .bar.active i { animation: fill 6s linear forwards; }
+  @keyframes fill { from { width: 0%; } to { width: 100%; } }
+  .card { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; padding: 56px 30px 34px; }
+  .card.on { display: flex; animation: pop .45s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin-bottom: 12px; }
+  .card h3 { font-size: clamp(26px, 6vw, 40px); line-height: 1.08; font-weight: 900; letter-spacing: -.02em; margin-bottom: 14px; }
+  .card p { font-size: clamp(16px, 3.6vw, 20px); line-height: 1.5; max-width: 34ch; }
+  .card .who { margin-top: auto; font-size: 14px; opacity: .85; font-weight: 700; }
+  .bignum { font-size: clamp(64px, 16vw, 120px); font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+  .numlabel { font-size: clamp(18px, 4.5vw, 26px); font-weight: 800; margin: 6px 0 12px; text-transform: capitalize; }
+  .traits { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .trait { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); padding: 7px 13px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+  .c0 { background: linear-gradient(150deg, #241257, #7c5cff 55%, #ff5c8a); }
+  .c1 { background: linear-gradient(150deg, #062a33, #0e7c86 55%, #2ee6a8); }
+  .c2 { background: linear-gradient(150deg, #3a0d2e, #b83a6e 55%, #ff8a5c); }
+  .c3 { background: linear-gradient(150deg, #2b1a05, #b8860b 55%, #ffc857); color: #1c1405; }
+  .c4 { background: linear-gradient(150deg, #101d42, #3155c4 55%, #6ea8ff); }
+  .c5 { background: linear-gradient(150deg, #2e1065, #8b5cf6 50%, #ec4899); }
+  .c6 { background: linear-gradient(150deg, #052e22, #0f766e 55%, #5eead4); color: #04241c; }
+  .c7 { background: linear-gradient(150deg, #1f2937, #7c3aed 55%, #f59e0b); }
+  .navrow { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .btn { flex: 1; min-width: 140px; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: var(--panel2); color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer; }
+  .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); border: 0; color: #fff; }
+  .btn:active { transform: scale(.98); }
+  .sharelink { margin-top: 12px; font-size: 14px; color: var(--muted); word-break: break-all; }
+  .sharelink a { color: var(--accent3); }
+  /* gallery */
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+  .gcard { border-radius: 16px; padding: 18px; min-height: 170px; display: flex; flex-direction: column; cursor: pointer; border: 1px solid rgba(255,255,255,.1); transition: transform .15s; }
+  .gcard:hover { transform: translateY(-3px); }
+  .gcard h4 { font-size: 18px; line-height: 1.25; margin-bottom: 8px; }
+  .gcard .gwho { font-size: 13px; font-weight: 700; opacity: .9; }
+  .gcard .gpers { margin-top: auto; font-size: 13px; opacity: .9; }
+  .empty { color: var(--muted); font-size: 15px; padding: 10px 0; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 34px; line-height: 1.6; }
+  .loading { text-align: center; padding: 34px 10px; display: none; }
+  .loading .spin { font-size: 44px; animation: spin 1.2s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Wrapped <span class="y">2026</span></div>
+    <div class="tag">Your year in work — told like a story worth replaying.</div>
+  </header>
+
+  <!-- FORM -->
+  <section class="panel" id="formPanel">
+    <h2>Build your Wrapped</h2>
+    <p class="sub">Tell us how 2026 went. Our AI turns it into a tap-through story you can share — your numbers, your biggest win, your plot twist, and a 2027 prediction. Takes about a minute.</p>
+
+    <div class="grid2">
+      <div>
+        <label for="name">Your name *</label>
+        <input type="text" id="name" maxlength="40" placeholder="e.g. Adaeze Okafor" autocomplete="name" />
+      </div>
+      <div>
+        <label for="role">Your role *</label>
+        <input type="text" id="role" maxlength="60" placeholder="e.g. Product designer, Founder, Nurse" />
+      </div>
+    </div>
+
+    <label for="win1">Your #1 win of 2026 *</label>
+    <input type="text" id="win1" maxlength="180" placeholder="e.g. Shipped our app to 10,000 users" />
+    <label for="win2">Another win</label>
+    <input type="text" id="win2" maxlength="180" placeholder="e.g. Got promoted to senior engineer" />
+    <label for="win3">One more win</label>
+    <input type="text" id="win3" maxlength="180" placeholder="e.g. Started mentoring two juniors" />
+
+    <div class="grid2">
+      <div>
+        <label for="projects">Projects shipped</label>
+        <input type="number" id="projects" min="0" placeholder="e.g. 12" />
+      </div>
+      <div>
+        <label for="meetings">Meetings survived</label>
+        <input type="number" id="meetings" min="0" placeholder="e.g. 240" />
+      </div>
+      <div>
+        <label for="coffees">Cups of coffee / tea</label>
+        <input type="number" id="coffees" min="0" placeholder="e.g. 365" />
+      </div>
+      <div>
+        <label for="peopleHelped">People you helped</label>
+        <input type="number" id="peopleHelped" min="0" placeholder="e.g. 40" />
+      </div>
+    </div>
+
+    <label for="hardest">Your hardest moment (the plot twist)</label>
+    <textarea id="hardest" maxlength="240" placeholder="e.g. Our biggest client churned in March and we had to rebuild the roadmap"></textarea>
+
+    <label for="lesson">The biggest lesson 2026 taught you</label>
+    <textarea id="lesson" maxlength="240" placeholder="e.g. Ship small, ship often — momentum beats perfection"></textarea>
+
+    <label for="goal">Your #1 goal for 2027</label>
+    <input type="text" id="goal" maxlength="180" placeholder="e.g. Launch my own studio" />
+
+    <label>Story vibe</label>
+    <div class="vibes" id="vibes">
+      <button type="button" class="vibe" data-v="Bold">🔥 Bold</button>
+      <button type="button" class="vibe sel" data-v="Warm">💛 Warm</button>
+      <button type="button" class="vibe" data-v="Funny">😂 Funny</button>
+      <button type="button" class="vibe" data-v="Reflective">🌙 Reflective</button>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="public" checked />
+      <span>Show my Wrapped on the public gallery wall below. (Your story gets a shareable link either way. We store only what you type here — no account, no tracking.)</span>
+    </label>
+
+    <button class="cta" id="generateBtn">✨ Generate my Wrapped</button>
+    <div class="err" id="formErr"></div>
+
+    <div class="loading" id="loading">
+      <div class="spin">✨</div>
+      <p style="margin-top:10px;color:var(--muted)">Rewinding your year… writing your story…</p>
+    </div>
+  </section>
+
+  <!-- PLAYER -->
+  <section class="panel" id="player">
+    <div class="stage" id="stage">
+      <div class="bars" id="bars"></div>
+      <div id="cards"></div>
+    </div>
+    <div class="navrow">
+      <button class="btn" id="prevBtn">← Back</button>
+      <button class="btn" id="nextBtn">Next →</button>
+      <button class="btn primary" id="copyLinkBtn">🔗 Copy share link</button>
+      <button class="btn" id="copyTextBtn">📋 Copy post text</button>
+      <button class="btn" id="pngBtn">🖼️ Download image</button>
+      <button class="btn" id="againBtn">↺ Make another</button>
+    </div>
+    <div class="sharelink" id="shareLink"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="panel">
+    <h2>🌍 The 2026 wall</h2>
+    <p class="sub">Fresh Wrapped stories from people everywhere. Tap one to watch it.</p>
+    <div class="wall" id="wall"><div class="empty">Loading the wall…</div></div>
+  </section>
+
+  <footer>
+    Built for Netlify Unwrapped · Stories written with Netlify AI Gateway · Stored in Netlify Database<br/>
+    Your inputs are stored only to create your story and share link. Nothing is sold, ever.
+  </footer>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let vibe = "Warm";
+let current = null; // { id, story, name, role }
+let cardIdx = 0;
+let timer = null;
+const CARD_MS = 6000;
+
+document.querySelectorAll(".vibe").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".vibe").forEach((x) => x.classList.remove("sel"));
+    b.classList.add("sel");
+    vibe = b.dataset.v;
+  });
+});
+
+function showErr(msg) {
+  const el = $("formErr");
+  el.textContent = msg;
+  el.classList.toggle("show", Boolean(msg));
+}
+
+$("generateBtn").addEventListener("click", async () => {
+  showErr("");
+  const numOrNull = (id) => {
+    const v = $(id).value.trim();
+    return v === "" ? null : Number(v);
+  };
+  const payload = {
+    name: $("name").value.trim(),
+    role: $("role").value.trim(),
+    win1: $("win1").value.trim(),
+    win2: $("win2").value.trim(),
+    win3: $("win3").value.trim(),
+    projects: numOrNull("projects"),
+    meetings: numOrNull("meetings"),
+    coffees: numOrNull("coffees"),
+    peopleHelped: numOrNull("peopleHelped"),
+    hardest: $("hardest").value.trim(),
+    lesson: $("lesson").value.trim(),
+    goal: $("goal").value.trim(),
+    vibe,
+    public: $("public").checked,
+  };
+  if (!payload.name) return showErr("Add your name so the story knows whose year this is.");
+  if (!payload.role) return showErr("Add your role — designer, founder, nurse, student…");
+  if (!payload.win1) return showErr("Add at least your #1 win of 2026.");
+
+  $("generateBtn").disabled = true;
+  $("loading").style.display = "block";
+  try {
+    const res = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+    current = data;
+    playStory();
+    loadGallery();
+  } catch (err) {
+    showErr(err.message || "Could not generate your story. Check your connection and try again.");
+  } finally {
+    $("generateBtn").disabled = false;
+    $("loading").style.display = "none";
+  }
+});
+
+function buildCards() {
+  const s = current.story;
+  const who = `${current.name} · ${current.role}`;
+  const cards = [];
+  cards.push(`<div class="card c0"><div class="kicker">Wrapped 2026</div><h3>${esc(s.title)}</h3><p>${esc(s.subtitle)}</p><div class="who">${esc(who)} — tap to play ▶</div></div>`);
+  s.numbers.forEach((n, i) => {
+    cards.push(`<div class="card c${(i % 4) + 1}"><div class="kicker">Your year, by the numbers</div><div class="bignum">${esc(n.value)}</div><div class="numlabel">${esc(n.label)}</div><p>${esc(n.quip)}</p><div class="who">${esc(who)}</div></div>`);
+  });
+  cards.push(`<div class="card c2"><div class="kicker">🏆 Biggest win</div><h3>${esc(s.biggestWin.headline)}</h3><p>${esc(s.biggestWin.body)}</p><div class="who">${esc(who)}</div></div>`);
+  cards.push(`<div class="card c4"><div class="kicker">🎢 The plot twist</div><h3>${esc(s.plotTwist.headline)}</h3><p>${esc(s.plotTwist.body)}</p><div class="who">${esc(who)}</div></div>`);
+  cards.push(`<div class="card c3"><div class="kicker">💡 The lesson</div><h3>${esc(s.lesson.headline)}</h3><p>${esc(s.lesson.body)}</p><div class="who">${esc(who)}</div></div>`);
+  cards.push(`<div class="card c5"><div class="kicker">Your 2026 work personality</div><h3>${esc(s.personality.name)}</h3><p>${esc(s.personality.blurb)}</p><div class="traits">${s.personality.traits.map((t) => `<span class="trait">${esc(t)}</span>`).join("")}</div><div class="who">${esc(who)}</div></div>`);
+  cards.push(`<div class="card c6"><div class="kicker">🔮 2027 prediction</div><h3>${esc(s.prediction.headline)}</h3><p>${esc(s.prediction.body)}</p><div class="who">${esc(who)}</div></div>`);
+  cards.push(`<div class="card c7"><div class="kicker">That's a wrap 🎉</div><h3>${esc(s.shareText)}</h3><p>Share your link, download your image, and tag someone whose 2026 deserves a story too.</p><div class="who">${esc(who)} · Wrapped 2026</div></div>`);
+  return cards;
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function playStory() {
+  const cards = buildCards();
+  $("cards").innerHTML = cards.join("");
+  $("bars").innerHTML = cards.map(() => `<div class="bar"><i></i></div>`).join("");
+  $("player").style.display = "block";
+  const link = `${location.origin}/r/${current.id}`;
+  $("shareLink").innerHTML = `Your share link: <a href="${link}">${link}</a>`;
+  history.replaceState(null, "", `/r/${current.id}`);
+  showCard(0);
+  $("player").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showCard(i) {
+  const cards = document.querySelectorAll(".card");
+  const bars = document.querySelectorAll(".bar");
+  if (!cards.length) return;
+  cardIdx = Math.max(0, Math.min(i, cards.length - 1));
+  cards.forEach((c, j) => c.classList.toggle("on", j === cardIdx));
+  bars.forEach((b, j) => {
+    b.classList.toggle("done", j < cardIdx);
+    b.classList.remove("active");
+    if (j === cardIdx) { void b.offsetWidth; b.classList.add("active"); }
+  });
+  clearTimeout(timer);
+  if (cardIdx === cards.length - 1) {
+    confettiBurst();
+  } else {
+    timer = setTimeout(() => showCard(cardIdx + 1), CARD_MS);
+  }
+  $("nextBtn").textContent = cardIdx === cards.length - 1 ? "↺ Replay" : "Next →";
+}
+
+$("stage").addEventListener("click", (e) => {
+  const r = $("stage").getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  showCard(x < 0.3 ? cardIdx - 1 : cardIdx + 1);
+});
+$("nextBtn").addEventListener("click", () => {
+  const total = document.querySelectorAll(".card").length;
+  showCard(cardIdx >= total - 1 ? 0 : cardIdx + 1);
+});
+$("prevBtn").addEventListener("click", () => showCard(cardIdx - 1));
+$("againBtn").addEventListener("click", () => {
+  $("player").style.display = "none";
+  history.replaceState(null, "", "/");
+  $("formPanel").scrollIntoView({ behavior: "smooth" });
+});
+
+async function copyText(text, btn, doneLabel) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = doneLabel;
+  setTimeout(() => (btn.textContent = old), 1800);
+}
+$("copyLinkBtn").addEventListener("click", (e) => copyText(`${location.origin}/r/${current.id}`, e.currentTarget, "✓ Link copied"));
+$("copyTextBtn").addEventListener("click", (e) => copyText(`${current.story.shareText} ${location.origin}/r/${current.id}`, e.currentTarget, "✓ Text copied"));
+
+$("pngBtn").addEventListener("click", () => {
+  const s = current.story;
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = 1350;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 1080, 1350);
+  grad.addColorStop(0, "#241257"); grad.addColorStop(0.55, "#7c5cff"); grad.addColorStop(1, "#ff5c8a");
+  g.fillStyle = grad; g.fillRect(0, 0, 1080, 1350);
+  g.fillStyle = "rgba(255,255,255,.92)";
+  g.font = "800 44px system-ui, sans-serif";
+  g.fillText("WRAPPED 2026", 70, 110);
+  g.font = "900 84px system-ui, sans-serif";
+  wrapText(g, s.title, 70, 230, 940, 96, 3);
+  g.font = "500 40px system-ui, sans-serif";
+  g.fillStyle = "rgba(255,255,255,.85)";
+  wrapText(g, s.subtitle, 70, 560, 940, 52, 3);
+  let y = 760;
+  s.numbers.slice(0, 3).forEach((n) => {
+    g.fillStyle = "#fff"; g.font = "900 92px system-ui, sans-serif";
+    g.fillText(String(n.value), 70, y);
+    g.font = "700 40px system-ui, sans-serif";
+    g.fillText(n.label, 70, y + 52);
+    y += 170;
+  });
+  g.font = "800 46px system-ui, sans-serif"; g.fillStyle = "#fff";
+  g.fillText(s.personality.name, 70, y + 30);
+  g.font = "600 36px system-ui, sans-serif"; g.fillStyle = "rgba(255,255,255,.85)";
+  g.fillText(`${current.name} · ${current.role}`, 70, 1260);
+  const a = document.createElement("a");
+  a.download = `wrapped-2026-${current.id}.png`;
+  a.href = c.toDataURL("image/png");
+  a.click();
+});
+
+function wrapText(g, text, x, y, maxW, lh, maxLines) {
+  const words = String(text).split(/\s+/);
+  let line = "", lines = 0;
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (g.measureText(test).width > maxW && line) {
+      g.fillText(line, x, y); y += lh; lines++;
+      if (lines >= maxLines) return y;
+      line = w;
+    } else line = test;
+  }
+  if (line) g.fillText(line, x, y);
+  return y + lh;
+}
+
+// ------------------------------------------------------------- confetti ---
+function confettiBurst() {
+  const c = $("confetti");
+  c.width = innerWidth; c.height = innerHeight;
+  const g = c.getContext("2d");
+  const colors = ["#7c5cff", "#ff5c8a", "#2ee6a8", "#ffc857", "#6ea8ff"];
+  const parts = Array.from({ length: 140 }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.3,
+    w: 6 + Math.random() * 8, h: 8 + Math.random() * 10,
+    vy: 2.5 + Math.random() * 3.5, vx: -1.5 + Math.random() * 3,
+    rot: Math.random() * Math.PI, vr: -0.1 + Math.random() * 0.2,
+    col: colors[Math.floor(Math.random() * colors.length)],
+  }));
+  const t0 = performance.now();
+  (function frame(t) {
+    g.clearRect(0, 0, c.width, c.height);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+      g.fillStyle = p.col; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      g.restore();
+    }
+    if (t - t0 < 3200) requestAnimationFrame(frame);
+    else g.clearRect(0, 0, c.width, c.height);
+  })(t0);
+}
+
+// -------------------------------------------------------------- gallery ---
+const GGRADS = ["c0", "c1", "c2", "c4", "c5", "c7"];
+async function loadGallery() {
+  try {
+    const res = await fetch("/api/gallery");
+    const data = await res.json();
+    const wall = $("wall");
+    if (!data.items?.length) {
+      wall.innerHTML = `<div class="empty">No stories yet — be the first on the wall. ✨</div>`;
+      return;
+    }
+    wall.innerHTML = data.items.map((it, i) => `
+      <div class="gcard ${GGRADS[i % GGRADS.length]}" data-id="${esc(it.id)}">
+        <h4>${esc(it.title)}</h4>
+        <div class="gwho">${esc(it.name)} · ${esc(it.role)}</div>
+        <div class="gpers">${esc(it.personality)}</div>
+      </div>`).join("");
+    wall.querySelectorAll(".gcard").forEach((el) => {
+      el.addEventListener("click", () => openWrap(el.dataset.id));
+    });
+  } catch {
+    $("wall").innerHTML = `<div class="empty">The wall is taking a breather — refresh in a moment.</div>`;
+  }
+}
+
+async function openWrap(id) {
+  try {
+    const res = await fetch(`/api/wrap?id=${encodeURIComponent(id)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Not found");
+    current = data;
+    playStory();
+  } catch (err) {
+    showErr(err.message);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+// Share-link mode: /r/:id rewrites to ?w=:id (see netlify.toml)
+const wParam = new URLSearchParams(location.search).get("w");
+if (wParam) openWrap(wParam);
+loadGallery();
+</script>
+</body>
+</html>
